@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дестинације</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+    <h1 class="logo">
+    <img src="images/logo.png">
+    Путуј Лако
+</h1>
+    <ul class="nav-linkovi">
+        <li><a href="index.html">Почетна</a></li>
+        <li><a href="planer.html">Планер</a></li>
+    </ul>
+</nav>
+</header>
+
+<section class="destinacije-naslov">
+<h2>Популарне дестинације</h2>
+<p>Кликни на град и сазнај више.</p>
+</section>
+
+<section class="grid-destinacije">
+
+<div class="dest-kartica" onclick="otvoriPopup('Pariz')">
+<img src="images/pariz.jpg">
+<h3>Париз</h3>
+</div>
+
+<div class="dest-kartica" onclick="otvoriPopup('Rim')">
+<img src="images/rim.jpg">
+<h3>Рим</h3>
+</div>
+
+<div class="dest-kartica" onclick="otvoriPopup('Barselona')">
+<img src="images/barselona.jpg">
+<h3>Барселона</h3>
+</div>
+
+<div class="dest-kartica" onclick="otvoriPopup('Prag')">
+<img src="images/prag.jpg">
+<h3>Праг</h3>
+</div>
+
+<div class="dest-kartica" onclick="otvoriPopup('Tokio')">
+<img src="images/tokio.jpg">
+<h3>Токио</h3>
+</div>
+
+<div class="dest-kartica" onclick="otvoriPopup('London')">
+<img src="images/london.jpg">
+<h3>Лондон</h3>
+</div>
+
+<div class="dest-kartica" onclick="otvoriPopup('Dubai')">
+<img src="images/dubai.jpg">
+<h3>Дубаи</h3>
+</div>
+
+<div class="dest-kartica" onclick="otvoriPopup('Bec')">
+<img src="images/bec.jpg">
+<h3>Беч</h3>
+</div>
+
+<div class="dest-kartica" onclick="otvoriPopup('Budimpesta')">
+<img src="images/budimpesta.jpg">
+<h3>Будимпешта</h3>
+</div>
+
+<div class="dest-kartica" onclick="otvoriPopup('Venecija')">
+<img src="images/venecija.jpg">
+<h3>Венеција</h3>
+</div>
+
+</section>
+
+<div id="popup" class="popup" onclick="zatvoriPopup()">
+
+<div class="popup-content" onclick="event.stopPropagation()">
+
+<span class="zatvori" onclick="zatvoriPopup()">×</span>
+
+<h2 id="popupNaslov"></h2>
+
+<p id="popupTekst"></p>
+
+<a id="popupLink" href="#">Планирај путовање</a>
+
+</div>
+
+</div>
+
+<script>
+
+function otvoriPopup(grad){
+
+let naslov="";
+let tekst="";
+
+if(grad=="Pariz"){
+naslov="Париз";
+tekst="Париз је главни град Француске. Познат је по Ајфеловом торњу. Лувр је један од највећих музеја. Град је симбол романтике. Идеалан је за културу и шетње.";
+}
+
+else if(grad=="Rim"){
+naslov="Рим";
+tekst="Рим је историјски град Италије. Познат је по Колосеуму. Ватикан се налази у њему. Пун је тргова и фонтана. Савршен је за љубитеље историје.";
+}
+
+else if(grad=="Barselona"){
+naslov="Барселона";
+tekst="Барселона је град у Шпанији. Позната је по плажама. Саграда Фамилија је главна атракција. Има одличан ноћни живот. Идеална је за лето.";
+}
+
+else if(grad=="Prag"){
+naslov="Праг";
+tekst="Праг је главни град Чешке. Познат је по Карловом мосту. Стари град је веома леп. Град има романтичну атмосферу. Одличан је за кратка путовања.";
+}
+
+else if(grad=="Tokio"){
+naslov="Токио";
+tekst="Токио је главни град Јапана. Спој је традиције и модерног живота. Познат је по технологији. Има богату културу. Идеалан је за авантуру.";
+}
+
+else if(grad=="London"){
+naslov="Лондон";
+tekst="Лондон је главни град Енглеске. Познат је по Биг Бену. Има много музеја. Одличан је за шопинг. Један је од најпознатијих градова.";
+}
+
+else if(grad=="Dubai"){
+naslov="Дубаи";
+tekst="Дубаи је симбол луксуза. Познат је по небодерима. Бурџ Калифа је највиши. Има велике тржне центре. Савршен је за луксузна путовања.";
+}
+
+else if(grad=="Bec"){
+naslov="Беч";
+tekst="Беч је главни град Аустрије. Познат је по музици. Има прелепе дворце. Кафе култура је позната. Идеалан је за мир.";
+}
+
+else if(grad=="Budimpesta"){
+naslov="Будимпешта";
+tekst="Будимпешта је главни град Мађарске. Позната је по термама. Парламент је симбол града. Ноћни живот је веома популаран. Одлична је за викенд.";
+}
+
+else if(grad=="Venecija"){
+naslov="Венеција";
+tekst="Венеција је град на води. Позната је по каналима. Гондоле су симбол. Веома је романтична. Идеална је за парове.";
+}
+
+document.getElementById("popupNaslov").innerHTML = naslov;
+document.getElementById("popupTekst").innerHTML = tekst;
+document.getElementById("popupLink").href = "planer.html?grad=" + grad;
+
+document.getElementById("popup").style.display = "flex";
+
+}
+
+function zatvoriPopup(){
+document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Планер</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+<h1 class="logo">
+    <img src="images/logo.png">
+    Путуј Лако
+</h1>
+<ul class="nav-linkovi">
+<li><a href="index.html">Почетна</a></li>
+<li><a href="destinacije.html">Дестинације</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="planer-container">
+
+<div class="planer-left">
+
+<h2>Планер путовања</h2>
+
+<form id="forma">
+
+<select id="destinacija">
+<option value="Pariz">Париз</option>
+<option value="Rim">Рим</option>
+<option value="Barselona">Барселона</option>
+<option value="Prag">Праг</option>
+<option value="Tokio">Токио</option>
+<option value="London">Лондон</option>
+<option value="Dubai">Дубаи</option>
+<option value="Bec">Беч</option>
+<option value="Budimpesta">Будимпешта</option>
+<option value="Venecija">Венеција</option>
+</select>
+
+<input type="number" id="dani" placeholder="Број дана" min="1">
+<input type="number" id="budzet" placeholder="Буџет">
+
+<div id="tipSekcija">
+<select id="tip">
+<option>Одмор</option>
+<option>Авантуристичко</option>
+<option>Романтично</option>
+<option>Луксузно</option>
+</select>
+</div>
+
+<button type="button" onclick="planPutovanja()">Креирај план</button>
+
+</form>
+
+<div id="rezultat-box">
+<p>Овде ће бити план путовања</p>
+</div>
+
+</div>
+
+<div class="planer-right">
+
+<h2>Кликни и сазнај више о дестинацијама:</h2>
+
+<div class="planer-images">
+
+<a href="destinacije.html">
+<img src="images/prag1.jpg">
+</a>
+
+<a href="destinacije.html">
+<img src="images/rim2.jpg">
+</a>
+
+<a href="destinacije.html">
+<img src="images/budimpesta1.jpg">
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
